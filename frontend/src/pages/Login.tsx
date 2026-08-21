@@ -1,0 +1,43 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    try {
+      await login(username, password);
+      navigate("/home");
+    } catch {
+      setError("Incorrect username or password.");
+    }
+  }
+
+  return (
+    <div className="auth-page">
+      <form className="card" onSubmit={handleSubmit}>
+        <h1>TEYA Connect</h1>
+        <p className="subtitle">Sign in with the username and password you were given</p>
+        {error && <div className="error">{error}</div>}
+        <label>Username</label>
+        <input
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          autoCapitalize="none"
+          autoCorrect="off"
+          required
+        />
+        <label>Password</label>
+        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <button type="submit">Sign in</button>
+      </form>
+    </div>
+  );
+}

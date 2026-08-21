@@ -1,0 +1,135 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import NavBar from "./components/NavBar";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Home from "./pages/Home";
+import Members from "./pages/Members";
+import MemberCard from "./pages/MemberCard";
+import Committees from "./pages/Committees";
+import Events from "./pages/Events";
+import CheckIn from "./pages/CheckIn";
+import Documents from "./pages/Documents";
+import Finance from "./pages/Finance";
+import Elections from "./pages/Elections";
+import Announcements from "./pages/Announcements";
+import Team from "./pages/Team";
+import "./index.css";
+
+function PrivateRoute({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  return user ? <>{children}</> : <Navigate to="/login" replace />;
+}
+
+function AppRoutes() {
+  return (
+    <BrowserRouter>
+      <div className="app-shell">
+        <NavBar />
+        <div className="app-content">
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route
+              path="/home"
+              element={
+                <PrivateRoute>
+                  <Home />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/members"
+              element={
+                <PrivateRoute>
+                  <Members />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/members/:id/card"
+              element={
+                <PrivateRoute>
+                  <MemberCard />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/committees"
+              element={
+                <PrivateRoute>
+                  <Committees />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/events"
+              element={
+                <PrivateRoute>
+                  <Events />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/events/:eventId/check-in"
+              element={
+                <PrivateRoute>
+                  <CheckIn />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/documents"
+              element={
+                <PrivateRoute>
+                  <Documents />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/finance"
+              element={
+                <PrivateRoute>
+                  <Finance />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/elections"
+              element={
+                <PrivateRoute>
+                  <Elections />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/announcements"
+              element={
+                <PrivateRoute>
+                  <Announcements />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/team"
+              element={
+                <PrivateRoute>
+                  <Team />
+                </PrivateRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/home" replace />} />
+          </Routes>
+        </div>
+      </div>
+    </BrowserRouter>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
+  );
+}
