@@ -25,10 +25,7 @@ export default function Register() {
     <div className="auth-page">
       <form className="card" onSubmit={handleSubmit}>
         <h1>TEYA Connect</h1>
-        <p className="subtitle">
-          Set up the founding account for your organization. The first account created becomes President.
-          Regular members don't use this page — the President creates their logins from the Members screen.
-        </p>
+        <p className="subtitle">Create your TEYA Connect account — choose any username and password.</p>
         {error && <div className="error">{error}</div>}
         <label>Full name</label>
         <input value={fullName} onChange={(e) => setFullName(e.target.value)} required />

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
@@ -24,7 +24,7 @@ export default function Login() {
     <div className="auth-page">
       <form className="card" onSubmit={handleSubmit}>
         <h1>TEYA Connect</h1>
-        <p className="subtitle">Sign in with the username and password you were given</p>
+        <p className="subtitle">Sign in with your username and password</p>
         {error && <div className="error">{error}</div>}
         <label>Username</label>
         <input
@@ -37,6 +37,9 @@ export default function Login() {
         <label>Password</label>
         <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         <button type="submit">Sign in</button>
+        <p className="subtitle">
+          New here? <Link to="/register">Create an account</Link>
+        </p>
       </form>
     </div>
   );

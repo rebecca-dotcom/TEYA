@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import hash_password, verify_password, create_access_token, get_current_user
 from ..database import get_db
-from ..models import User, Organization, Role
+from ..models import User, Organization, Member, Role
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -26,17 +26,22 @@ def register(payload: schemas.UserCreate, db: Session = Depends(get_db)):
 
     org = get_or_create_default_org(db)
 
-    is_first_user = db.query(User).filter(User.organization_id == org.id).count() == 0
-    role = Role.president if is_first_user else Role.member
-
     user = User(
         organization_id=org.id,
         username=payload.username,
         hashed_password=hash_password(payload.password),
         full_name=payload.full_name,
-        role=role,
+        role=Role.member,
     )
     db.add(user)
+    db.flush()
+
+    member = Member(
+        organization_id=org.id,
+        user_id=user.id,
+        full_name=payload.full_name,
+    )
+    db.add(member)
     db.commit()
     db.refresh(user)
 
