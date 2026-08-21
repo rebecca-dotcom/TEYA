@@ -28,6 +28,19 @@ export default function Team() {
     }
   }
 
+  async function handleDelete(u: UserOut) {
+    if (!window.confirm(`Remove the login for ${u.full_name} (${u.username})? This can't be undone.`)) {
+      return;
+    }
+    setError("");
+    try {
+      await api.delete(`/users/${u.id}`);
+      await load();
+    } catch (err: any) {
+      setError(err?.response?.data?.detail || "Could not remove account.");
+    }
+  }
+
   return (
     <div className="page">
       <h2>Team ({users.length})</h2>
@@ -42,6 +55,7 @@ export default function Team() {
             <th>Name</th>
             <th>Username</th>
             <th>Role</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -62,6 +76,7 @@ export default function Team() {
                   </select>
                 )}
               </td>
+              <td>{u.id !== me?.id && <button onClick={() => handleDelete(u)}>Delete</button>}</td>
             </tr>
           ))}
         </tbody>

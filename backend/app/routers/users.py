@@ -44,3 +44,28 @@ def update_role(
     db.commit()
     db.refresh(target)
     return target
+
+
+@router.delete("/{user_id}")
+def delete_user(
+    user_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_roles(Role.president)),
+):
+    if user_id == user.id:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="You cannot delete your own account")
+
+    target = (
+        db.query(User)
+        .filter(User.id == user_id, User.organization_id == user.organization_id)
+        .first()
+    )
+    if not target:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    if target.member_profile:
+        target.member_profile.user_id = None
+
+    db.delete(target)
+    db.commit()
+    return {"ok": True}
