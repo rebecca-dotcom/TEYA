@@ -61,7 +61,11 @@ export default function CheckIn() {
   async function stopScanner() {
     if (scannerRef.current) {
       await scannerRef.current.stop().catch(() => {});
-      await scannerRef.current.clear().catch(() => {});
+      try {
+        scannerRef.current.clear();
+      } catch {
+        // ignore
+      }
       scannerRef.current = null;
     }
     setScanning(false);

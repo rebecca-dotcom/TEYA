@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import models
+from .config import settings
 from .database import engine
 from .routers import (
     auth,
@@ -20,9 +21,11 @@ models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="TEYA Connect API")
 
+allowed_origins = {"http://localhost:5173", settings.frontend_url}
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=list(allowed_origins),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
