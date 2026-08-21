@@ -3,7 +3,6 @@ from sqlalchemy.orm import Session
 
 from .. import schemas
 from ..auth import hash_password, verify_password, create_access_token, get_current_user
-from ..config import settings
 from ..database import get_db
 from ..models import User, Organization, Role
 
@@ -58,17 +57,3 @@ def login(payload: schemas.LoginRequest, db: Session = Depends(get_db)):
 @router.get("/me", response_model=schemas.UserOut)
 def me(user: User = Depends(get_current_user)):
     return user
-
-
-@router.post("/_reset_bootstrap")
-def reset_bootstrap(secret: str, db: Session = Depends(get_db)):
-    """One-time maintenance route to clear a bad bootstrap account on a fresh
-    deploy with no real data yet. Remove this endpoint after use."""
-    if secret != settings.jwt_secret:
-        raise HTTPException(status.HTTP_403_FORBIDDEN, detail="Invalid secret")
-
-    org = db.query(Organization).filter(Organization.slug == "teya").first()
-    if org:
-        db.query(User).filter(User.organization_id == org.id).delete()
-        db.commit()
-    return {"ok": True}
