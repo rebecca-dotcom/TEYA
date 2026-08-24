@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { api, type UserOut, type Role } from "../api";
+import { api, type UserOut } from "../api";
 import { useAuth } from "../context/AuthContext";
-
-const ROLES: Role[] = ["president", "secretary", "treasurer", "member"];
 
 export default function Team() {
   const { user: me } = useAuth();
@@ -17,16 +15,6 @@ export default function Team() {
   useEffect(() => {
     load();
   }, []);
-
-  async function handleRoleChange(userId: number, role: Role) {
-    setError("");
-    try {
-      await api.patch(`/users/${userId}/role`, { role });
-      await load();
-    } catch (err: any) {
-      setError(err?.response?.data?.detail || "Could not update role.");
-    }
-  }
 
   async function handleTitleSave(userId: number, title: string) {
     setError("");
@@ -104,7 +92,6 @@ export default function Team() {
           <tr>
             <th>Name</th>
             <th>Username</th>
-            <th>Role</th>
             <th>Display title</th>
             <th></th>
           </tr>
@@ -115,23 +102,10 @@ export default function Team() {
               <td>{u.full_name}</td>
               <td>{u.username}</td>
               <td>
-                {u.id === me?.id ? (
-                  <span>{u.role} (you)</span>
-                ) : (
-                  <select value={u.role} onChange={(e) => handleRoleChange(u.id, e.target.value as Role)}>
-                    {ROLES.map((r) => (
-                      <option key={r} value={r}>
-                        {r}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </td>
-              <td>
                 <input
                   key={u.title || ""}
                   defaultValue={u.title || ""}
-                  placeholder="e.g. Developer"
+                  placeholder="e.g. Secretary"
                   onBlur={(e) => {
                     if (e.target.value !== (u.title || "")) {
                       handleTitleSave(u.id, e.target.value);
