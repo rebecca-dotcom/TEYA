@@ -21,7 +21,7 @@ export default function NavBar() {
       </div>
       <div className="sidebar-footer">
         <span className="whoami">
-          {user.full_name} · {user.role}
+          {user.full_name} · {user.title || user.role}
         </span>
         <button className="link-button" onClick={logout}>
           Log out

@@ -46,6 +46,27 @@ def update_role(
     return target
 
 
+@router.patch("/{user_id}/title", response_model=schemas.UserOut)
+def update_title(
+    user_id: int,
+    payload: schemas.UserTitleUpdate,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_roles(Role.president)),
+):
+    target = (
+        db.query(User)
+        .filter(User.id == user_id, User.organization_id == user.organization_id)
+        .first()
+    )
+    if not target:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    target.title = payload.title or None
+    db.commit()
+    db.refresh(target)
+    return target
+
+
 @router.delete("/{user_id}")
 def delete_user(
     user_id: int,

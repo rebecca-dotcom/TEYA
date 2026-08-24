@@ -19,6 +19,7 @@ export interface UserOut {
   username: string;
   full_name: string;
   role: Role;
+  title?: string | null;
 }
 
 export interface TokenResponse {

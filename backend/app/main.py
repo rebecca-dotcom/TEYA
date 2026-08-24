@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import inspect, text
 
 from . import models
 from .config import settings
@@ -18,6 +19,21 @@ from .routers import (
 )
 
 models.Base.metadata.create_all(bind=engine)
+
+
+def _add_missing_columns():
+    """Lightweight stopgap for adding new nullable columns to existing tables
+    without a full migration tool. Only ever ADDs columns, never drops/alters
+    existing ones, so it's safe to run on every startup."""
+    inspector = inspect(engine)
+    if "users" in inspector.get_table_names():
+        existing = {c["name"] for c in inspector.get_columns("users")}
+        if "title" not in existing:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE users ADD COLUMN title VARCHAR"))
+
+
+_add_missing_columns()
 
 app = FastAPI(title="TEYA Connect API")
 

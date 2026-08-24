@@ -16,11 +16,16 @@ class UserRoleUpdate(BaseModel):
     role: Role
 
 
+class UserTitleUpdate(BaseModel):
+    title: Optional[str] = None
+
+
 class UserOut(BaseModel):
     id: int
     username: str
     full_name: str
     role: Role
+    title: Optional[str] = None
 
     class Config:
         from_attributes = True
