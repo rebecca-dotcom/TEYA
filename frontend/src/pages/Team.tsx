@@ -38,6 +38,16 @@ export default function Team() {
     }
   }
 
+  async function handleApprove(u: UserOut) {
+    setError("");
+    try {
+      await api.post(`/users/${u.id}/approve`);
+      await load();
+    } catch (err: any) {
+      setError(err?.response?.data?.detail || "Could not approve account.");
+    }
+  }
+
   async function handleDelete(u: UserOut) {
     if (!window.confirm(`Remove the login for ${u.full_name} (${u.username})? This can't be undone.`)) {
       return;
@@ -51,10 +61,43 @@ export default function Team() {
     }
   }
 
+  const pending = users.filter((u) => !u.is_approved);
+  const approved = users.filter((u) => u.is_approved);
+
   return (
     <div className="page">
-      <h2>Team ({users.length})</h2>
+      <h2>Team ({approved.length})</h2>
       {error && <div className="error">{error}</div>}
+
+      {pending.length > 0 && (
+        <>
+          <h3 style={{ marginTop: "1.5rem", color: "var(--color-accent, #c8a000)" }}>
+            Pending Approval ({pending.length})
+          </h3>
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Username</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {pending.map((u) => (
+                <tr key={u.id}>
+                  <td>{u.full_name}</td>
+                  <td>{u.username}</td>
+                  <td style={{ display: "flex", gap: "0.5rem" }}>
+                    <button onClick={() => handleApprove(u)}>Approve</button>
+                    <button onClick={() => handleDelete(u)}>Reject</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h3 style={{ marginTop: "1.5rem" }}>Approved Members ({approved.length})</h3>
+        </>
+      )}
 
       <table className="table">
         <thead>
@@ -67,7 +110,7 @@ export default function Team() {
           </tr>
         </thead>
         <tbody>
-          {users.map((u) => (
+          {approved.map((u) => (
             <tr key={u.id}>
               <td>{u.full_name}</td>
               <td>{u.username}</td>

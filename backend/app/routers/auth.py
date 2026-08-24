@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import hash_password, verify_password, create_access_token, get_current_user
 from ..database import get_db
-from ..models import User, Organization, Member, Role
+from ..models import User, Organization, Role
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -32,16 +32,9 @@ def register(payload: schemas.UserCreate, db: Session = Depends(get_db)):
         hashed_password=hash_password(payload.password),
         full_name=payload.full_name,
         role=Role.member,
+        is_approved=False,
     )
     db.add(user)
-    db.flush()
-
-    member = Member(
-        organization_id=org.id,
-        user_id=user.id,
-        full_name=payload.full_name,
-    )
-    db.add(member)
     db.commit()
     db.refresh(user)
 

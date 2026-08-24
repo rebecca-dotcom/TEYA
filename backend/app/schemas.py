@@ -26,6 +26,7 @@ class UserOut(BaseModel):
     full_name: str
     role: Role
     title: Optional[str] = None
+    is_approved: bool = True
 
     class Config:
         from_attributes = True

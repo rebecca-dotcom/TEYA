@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import require_roles
 from ..database import get_db
-from ..models import User, Role
+from ..models import User, Member, Role
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -62,6 +62,33 @@ def update_title(
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
 
     target.title = payload.title or None
+    db.commit()
+    db.refresh(target)
+    return target
+
+
+@router.post("/{user_id}/approve", response_model=schemas.UserOut)
+def approve_user(
+    user_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_roles(Role.president)),
+):
+    target = (
+        db.query(User)
+        .filter(User.id == user_id, User.organization_id == user.organization_id)
+        .first()
+    )
+    if not target:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    target.is_approved = True
+    if not target.member_profile:
+        member = Member(
+            organization_id=target.organization_id,
+            user_id=target.id,
+            full_name=target.full_name,
+        )
+        db.add(member)
     db.commit()
     db.refresh(target)
     return target

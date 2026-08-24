@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 
 export default function NavBar() {
   const { user, logout } = useAuth();
-  if (!user) return null;
+  if (!user || !user.is_approved) return null;
 
   return (
     <nav className="sidebar">

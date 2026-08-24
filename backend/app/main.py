@@ -31,6 +31,9 @@ def _add_missing_columns():
         if "title" not in existing:
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE users ADD COLUMN title VARCHAR"))
+        if "is_approved" not in existing:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE users ADD COLUMN is_approved BOOLEAN NOT NULL DEFAULT 1"))
 
 
 _add_missing_columns()

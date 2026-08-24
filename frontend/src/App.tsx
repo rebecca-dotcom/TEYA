@@ -14,11 +14,14 @@ import Finance from "./pages/Finance";
 import Elections from "./pages/Elections";
 import Announcements from "./pages/Announcements";
 import Team from "./pages/Team";
+import Pending from "./pages/Pending";
 import "./index.css";
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
-  return user ? <>{children}</> : <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/login" replace />;
+  if (!user.is_approved) return <Navigate to="/pending" replace />;
+  return <>{children}</>;
 }
 
 function AppRoutes() {
@@ -30,6 +33,7 @@ function AppRoutes() {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/pending" element={<Pending />} />
             <Route
               path="/home"
               element={
