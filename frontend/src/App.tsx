@@ -20,7 +20,7 @@ import "./index.css";
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
-  if (!user.is_approved) return <Navigate to="/pending" replace />;
+  if (user.is_approved === false) return <Navigate to="/pending" replace />;
   return <>{children}</>;
 }
 
