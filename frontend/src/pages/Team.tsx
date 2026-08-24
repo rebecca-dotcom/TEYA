@@ -54,11 +54,6 @@ export default function Team() {
   return (
     <div className="page">
       <h2>Team ({users.length})</h2>
-      <p className="subtitle">
-        Assign Secretary / Treasurer to members who need those permissions. Only the President can do this.
-        "Display title" is optional and just changes what shows next to someone's name in the sidebar (e.g.
-        "Developer") — it doesn't affect their actual permissions.
-      </p>
       {error && <div className="error">{error}</div>}
 
       <table className="table">
