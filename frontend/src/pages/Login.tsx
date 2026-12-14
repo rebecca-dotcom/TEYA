@@ -36,19 +36,15 @@ export default function Login() {
           required
         />
         <label>Password</label>
-        <div style={{ position: "relative" }}>
+        <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
           <input
             type={showPassword ? "text" : "password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={{ width: "100%", paddingRight: "3rem" }}
+            style={{ flex: 1 }}
           />
-          <button
-            type="button"
-            onClick={() => setShowPassword(v => !v)}
-            style={{ position: "absolute", right: "0.5rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: "0.85rem", color: "#666" }}
-          >
+          <button type="button" onClick={() => setShowPassword(v => !v)} style={{ whiteSpace: "nowrap", padding: "0 0.75rem" }}>
             {showPassword ? "Hide" : "Show"}
           </button>
         </div>
