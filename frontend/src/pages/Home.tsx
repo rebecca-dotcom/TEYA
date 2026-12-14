@@ -87,7 +87,7 @@ export default function Home() {
         <div className="home-hero-rays" />
         <div className="home-hero-content">
           <img src={teyaLogo} alt="TEYA Logo" className="home-logo" />
-          <h1 className="home-hero-title">Twice East Youth Association<br/>in Europe</h1>
+          <h1 className="home-hero-title">Twic East Youth Association<br/>in Europe</h1>
           <p className="home-hero-tagline">One Family, One Purpose</p>
           <div className="home-hero-actions">
             <a href="#about" className="home-btn-primary">About TEYA</a>
@@ -141,16 +141,14 @@ export default function Home() {
           </div>
           <div className="home-about-text">
             <div className="home-section-tag">Who We Are</div>
-            <h2>Twice East Youth Association in Europe</h2>
+            <h2>Twic East Youth Association in Europe</h2>
             <p>
-              TEYA is a vibrant community association uniting youth from the Twic East region of South Sudan
-              living across Europe. We are bound by shared roots, culture, and a collective vision of
-              unity, empowerment, and progress.
+              TEYA is a platform built to connect the youth of Twic East living across Europe. Wherever
+              we are, we remain one people with shared roots, shared values, and a shared future.
             </p>
             <p>
-              Through regular meetings, cultural events, elections and community support, TEYA builds
-              bridges between our members and strengthens the bonds that connect us — no matter where
-              we are in Europe.
+              Through meetings, events, elections, and community support, TEYA brings our members
+              together, keeps our culture alive, and empowers the next generation to lead with purpose.
             </p>
             <Link to="/members" className="home-btn-primary" style={{ display: "inline-block", marginTop: "1.25rem" }}>
               Meet Our Members
