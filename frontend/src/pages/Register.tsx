@@ -15,11 +15,24 @@ export default function Register() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    try {
-      await register(username, password, fullName, email);
-      navigate("/home");
-    } catch {
-      setError("Could not create account. That username may already be taken.");
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        await register(username, password, fullName, email);
+        navigate("/home");
+        return;
+      } catch (err: any) {
+        const detail = err?.response?.data?.detail;
+        if (detail === "Username already taken") {
+          setError("That username is already taken. Choose a different one.");
+          return;
+        }
+        if (attempt < 3) {
+          setError(`Server is starting up, retrying… (${attempt}/3)`);
+          await new Promise(r => setTimeout(r, 10000));
+        } else {
+          setError("Could not reach the server. Wait 1 minute and try again.");
+        }
+      }
     }
   }
 

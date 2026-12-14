@@ -13,11 +13,24 @@ export default function Login() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    try {
-      await login(username, password);
-      navigate("/home");
-    } catch {
-      setError("Incorrect username or password.");
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        await login(username, password);
+        navigate("/home");
+        return;
+      } catch (err: any) {
+        const status = err?.response?.status;
+        if (status === 401) {
+          setError("Incorrect username or password.");
+          return;
+        }
+        if (attempt < 3) {
+          setError(`Server is starting up, retrying… (${attempt}/3)`);
+          await new Promise(r => setTimeout(r, 10000));
+        } else {
+          setError("Could not reach the server. Wait 1 minute and try again.");
+        }
+      }
     }
   }
 

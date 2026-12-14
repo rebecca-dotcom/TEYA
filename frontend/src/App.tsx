@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { api } from "./api";
 import NavBar from "./components/NavBar";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -20,6 +22,16 @@ import Meetings from "./pages/Meetings";
 import Subscription from "./pages/Subscription";
 import "./index.css";
 
+function WakeUpBackend() {
+  useEffect(() => {
+    const ping = () => api.get("/health").catch(() => {});
+    ping();
+    const interval = setInterval(ping, 4 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
+  return null;
+}
+
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
@@ -29,6 +41,7 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 function AppRoutes() {
   return (
     <BrowserRouter>
+      <WakeUpBackend />
       <div className="app-shell">
         <NavBar />
         <div className="app-content">
