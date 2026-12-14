@@ -55,16 +55,15 @@ function YearsIcon() {
 }
 
 function formatDate(iso: string) {
-  const d = new Date(iso);
-  return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+  return new Date(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 }
 
 function formatTime(iso: string) {
-  const d = new Date(iso);
-  return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  return new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
 export default function Home() {
+  const [view, setView] = useState<"hero" | "about" | "events">("hero");
   const [events, setEvents] = useState<EventOut[]>([]);
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
 
@@ -82,7 +81,7 @@ export default function Home() {
   return (
     <div className="home-page">
 
-      {/* ── Hero ── */}
+      {/* ── Hero (always visible) ── */}
       <section className="home-hero">
         <div className="home-hero-rays" />
         <div className="home-hero-content">
@@ -90,8 +89,18 @@ export default function Home() {
           <h1 className="home-hero-title">Twic East Youth Association<br/>in Europe</h1>
           <p className="home-hero-tagline">One Family, One Purpose</p>
           <div className="home-hero-actions">
-            <a href="#about" className="home-btn-primary">About TEYA</a>
-            <Link to="/events" className="home-btn-secondary">Upcoming Events</Link>
+            <button
+              className={`home-btn-primary${view === "about" ? " active" : ""}`}
+              onClick={() => setView(v => v === "about" ? "hero" : "about")}
+            >
+              {view === "about" ? "✕ Close" : "About TEYA"}
+            </button>
+            <button
+              className={`home-btn-secondary${view === "events" ? " active" : ""}`}
+              onClick={() => setView(v => v === "events" ? "hero" : "events")}
+            >
+              {view === "events" ? "✕ Close" : "Upcoming Events"}
+            </button>
           </div>
         </div>
         <div className="home-hero-wave">
@@ -101,7 +110,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Stats strip ── */}
+      {/* ── Stats strip (always visible) ── */}
       <section className="home-stats">
         <div className="home-stat">
           <UsersIcon />
@@ -133,77 +142,76 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── About ── */}
-      <section className="home-about" id="about">
-        <div className="home-about-inner">
-          <div className="home-about-logo">
-            <img src={teyaLogo} alt="TEYA" />
-          </div>
-          <div className="home-about-text">
-            <div className="home-section-tag">Who We Are</div>
-            <h2>Twic East Youth Association in Europe</h2>
-            <p>
-              TEYA is a platform built to connect the youth of Twic East living across Europe. Wherever
-              we are, we remain one people with shared roots, shared values, and a shared future.
-            </p>
-            <p>
-              Through meetings, events, elections, and community support, TEYA brings our members
-              together, keeps our culture alive, and empowers the next generation to lead with purpose.
-            </p>
-            <Link to="/members" className="home-btn-primary" style={{ display: "inline-block", marginTop: "1.25rem" }}>
-              Meet Our Members
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Upcoming Events ── */}
-      <section className="home-events">
-        <div className="home-events-inner">
-          <div className="home-section-tag" style={{ textAlign: "center" }}>What's Coming</div>
-          <h2 style={{ textAlign: "center", marginBottom: "2rem" }}>Upcoming Events</h2>
-
-          {events.length === 0 ? (
-            <p style={{ textAlign: "center", color: "var(--muted)" }}>No upcoming events scheduled yet.</p>
-          ) : (
-            <div className="home-events-grid">
-              {events.map(ev => (
-                <div key={ev.id} className="home-event-card">
-                  <div className="home-event-date-badge">
-                    <span className="home-event-month">
-                      {new Date(ev.starts_at).toLocaleDateString("en-GB", { month: "short" }).toUpperCase()}
-                    </span>
-                    <span className="home-event-day">
-                      {new Date(ev.starts_at).getDate()}
-                    </span>
-                  </div>
-                  <div className="home-event-info">
-                    <div className="home-event-icon"><CalendarIcon /></div>
-                    <h3 className="home-event-title">{ev.title}</h3>
-                    <p className="home-event-time">{formatDate(ev.starts_at)} · {formatTime(ev.starts_at)}</p>
-                    {ev.location && (
-                      <p className="home-event-location">
-                        <LocationIcon /> {ev.location}
-                      </p>
-                    )}
-                    {ev.description && (
-                      <p className="home-event-desc">{ev.description}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
+      {/* ── About (toggle) ── */}
+      {view === "about" && (
+        <section className="home-about">
+          <div className="home-about-inner">
+            <div className="home-about-logo">
+              <img src={teyaLogo} alt="TEYA" />
             </div>
-          )}
-
-          <div style={{ textAlign: "center", marginTop: "2rem" }}>
-            <Link to="/events" className="home-btn-secondary">View All Events</Link>
+            <div className="home-about-text">
+              <div className="home-section-tag">Who We Are</div>
+              <h2>Twic East Youth Association in Europe</h2>
+              <p>
+                TEYA is a platform built to connect the youth of Twic East living across Europe. Wherever
+                we are, we remain one people with shared roots, shared values, and a shared future.
+              </p>
+              <p>
+                Through meetings, events, elections, and community support, TEYA brings our members
+                together, keeps our culture alive, and empowers the next generation to lead with purpose.
+              </p>
+              <Link to="/members" className="home-btn-primary" style={{ display: "inline-block", marginTop: "1.25rem" }}>
+                Meet Our Members
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* ── Footer strip ── */}
+      {/* ── Upcoming Events (toggle) ── */}
+      {view === "events" && (
+        <section className="home-events">
+          <div className="home-events-inner">
+            <div className="home-section-tag" style={{ textAlign: "center" }}>What's Coming</div>
+            <h2 style={{ textAlign: "center", marginBottom: "2rem" }}>Upcoming Events</h2>
+
+            {events.length === 0 ? (
+              <p style={{ textAlign: "center", color: "var(--muted)" }}>No upcoming events scheduled yet.</p>
+            ) : (
+              <div className="home-events-grid">
+                {events.map(ev => (
+                  <div key={ev.id} className="home-event-card">
+                    <div className="home-event-date-badge">
+                      <span className="home-event-month">
+                        {new Date(ev.starts_at).toLocaleDateString("en-GB", { month: "short" }).toUpperCase()}
+                      </span>
+                      <span className="home-event-day">{new Date(ev.starts_at).getDate()}</span>
+                    </div>
+                    <div className="home-event-info">
+                      <div className="home-event-icon"><CalendarIcon /></div>
+                      <h3 className="home-event-title">{ev.title}</h3>
+                      <p className="home-event-time">{formatDate(ev.starts_at)} · {formatTime(ev.starts_at)}</p>
+                      {ev.location && (
+                        <p className="home-event-location"><LocationIcon /> {ev.location}</p>
+                      )}
+                      {ev.description && (
+                        <p className="home-event-desc">{ev.description}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div style={{ textAlign: "center", marginTop: "2rem" }}>
+              <Link to="/events" className="home-btn-secondary">View All Events</Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       <footer className="home-footer">
-        <p>© {new Date().getFullYear()} Twice East Youth Association in Europe · Built with TEYA Connect</p>
+        <p>© {new Date().getFullYear()} Twic East Youth Association in Europe · TEYA Connect</p>
       </footer>
 
     </div>

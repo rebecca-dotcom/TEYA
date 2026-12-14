@@ -685,9 +685,14 @@ button.btn-ghost:hover {
   letter-spacing: 0.03em;
   transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
   box-shadow: 0 4px 14px rgba(27,67,50,0.35);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 0;
 }
 
-.home-btn-primary:hover {
+.home-btn-primary:hover,
+.home-btn-primary.active {
   background: var(--primary);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(27,67,50,0.4);
@@ -707,9 +712,13 @@ button.btn-ghost:hover {
   border: 2px solid var(--primary-dark);
   transition: background var(--transition), transform var(--transition);
   backdrop-filter: blur(4px);
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 0;
 }
 
-.home-btn-secondary:hover {
+.home-btn-secondary:hover,
+.home-btn-secondary.active {
   background: white;
   transform: translateY(-2px);
   color: var(--primary-dark);
