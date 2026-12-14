@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
-import type { Role } from "../api";
 
 const ROLE_LABELS: Record<string, string> = {
   developer: "Developer",
