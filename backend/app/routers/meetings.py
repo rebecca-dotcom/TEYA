@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import get_current_user, require_roles
 from ..database import get_db
-from ..models import Meeting, User, Role
+from ..models import Meeting, User, Role, ADMIN_ROLES
 
 router = APIRouter(prefix="/meetings", tags=["meetings"])
 
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/meetings", tags=["meetings"])
 def create_meeting(
     payload: schemas.MeetingCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     meeting = Meeting(
         organization_id=user.organization_id,
@@ -44,7 +44,7 @@ def list_meetings(db: Session = Depends(get_db), user: User = Depends(get_curren
 def delete_meeting(
     meeting_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     meeting = (
         db.query(Meeting)

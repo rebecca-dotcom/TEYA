@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import get_current_user, require_roles
 from ..database import get_db
-from ..models import Committee, User, Role
+from ..models import Committee, User, Role, ADMIN_ROLES
 
 router = APIRouter(prefix="/committees", tags=["committees"])
 
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/committees", tags=["committees"])
 def create_committee(
     payload: schemas.CommitteeCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     committee = Committee(organization_id=user.organization_id, **payload.model_dump())
     db.add(committee)

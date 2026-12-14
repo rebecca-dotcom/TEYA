@@ -1,6 +1,19 @@
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+const ROLE_LABELS: Record<string, string> = {
+  developer: "Developer",
+  secretary: "Secretary",
+  treasurer: "Treasurer",
+  deputy_president: "Deputy President",
+  chairlady: "Chairlady",
+  deputy_chairlady: "Deputy Chairlady",
+  vice_chairman: "Vice Chairman",
+  sports_culture: "Sports & Culture",
+  information: "Information",
+  member: "Member",
+};
+
 export default function NavBar() {
   const { user, logout } = useAuth();
   if (!user) return null;
@@ -20,11 +33,11 @@ export default function NavBar() {
         <NavLink to="/gallery">Gallery</NavLink>
         <NavLink to="/meetings">Meetings</NavLink>
         <NavLink to="/subscription">Subscription</NavLink>
-        {user.role === "president" && <NavLink to="/team">Team</NavLink>}
+        {user.role !== "member" && <NavLink to="/team">Team</NavLink>}
       </div>
       <div className="sidebar-footer">
         <span className="whoami">
-          {user.full_name} · {user.title || user.role}
+          {user.full_name} · {user.title || ROLE_LABELS[user.role] || user.role}
         </span>
         <button className="link-button" onClick={logout}>
           Log out

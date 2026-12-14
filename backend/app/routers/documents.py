@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import get_current_user, require_roles
 from ..database import get_db
-from ..models import Document, DocumentCategory, User, Role, Member
+from ..models import Document, DocumentCategory, User, Role, Member, ADMIN_ROLES
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -59,7 +59,7 @@ def list_documents(db: Session = Depends(get_db), user: User = Depends(get_curre
         .all()
     )
 
-    if user.role in (Role.president, Role.secretary, Role.treasurer, Role.developer):
+    if user.role in ADMIN_ROLES:
         return all_docs
 
     member = db.query(Member).filter(Member.user_id == user.id).first()
@@ -89,7 +89,7 @@ def download_document(document_id: int, db: Session = Depends(get_db), user: Use
 def delete_document(
     document_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     document = (
         db.query(Document)

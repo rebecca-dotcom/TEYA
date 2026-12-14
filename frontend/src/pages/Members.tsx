@@ -14,7 +14,7 @@ export default function Members() {
   const [error, setError] = useState("");
   const [newLogin, setNewLogin] = useState<MemberLoginOut | null>(null);
 
-  const canManage = user?.role === "president" || user?.role === "secretary";
+  const canManage = user?.role !== "member";
 
   async function loadMembers() {
     const { data } = await api.get<MemberOut[]>("/members");

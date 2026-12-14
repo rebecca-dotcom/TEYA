@@ -11,11 +11,30 @@ from .database import Base
 
 
 class Role(str, enum.Enum):
-    president = "president"
+    developer = "developer"
     secretary = "secretary"
     treasurer = "treasurer"
-    developer = "developer"
+    deputy_president = "deputy_president"
+    chairlady = "chairlady"
+    deputy_chairlady = "deputy_chairlady"
+    vice_chairman = "vice_chairman"
+    sports_culture = "sports_culture"
+    information = "information"
     member = "member"
+    president = "president"  # kept for DB compat, not used in new code
+
+
+ADMIN_ROLES = (
+    Role.developer,
+    Role.secretary,
+    Role.treasurer,
+    Role.deputy_president,
+    Role.chairlady,
+    Role.deputy_chairlady,
+    Role.vice_chairman,
+    Role.sports_culture,
+    Role.information,
+)
 
 
 class Organization(Base):

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import get_current_user, require_roles, hash_password
 from ..database import get_db
-from ..models import Member, User, Role
+from ..models import Member, User, Role, ADMIN_ROLES
 from ..utils.qrcode_gen import generate_qr_data_uri
 
 router = APIRouter(prefix="/members", tags=["members"])
@@ -32,7 +32,7 @@ def _next_username(db: Session, organization_id: int) -> str:
 def create_member(
     payload: schemas.MemberCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     member = Member(organization_id=user.organization_id, **payload.model_dump())
     db.add(member)
@@ -82,7 +82,7 @@ def get_digital_id(member_id: int, db: Session = Depends(get_db), user: User = D
 def create_member_login(
     member_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     member = (
         db.query(Member)
@@ -120,7 +120,7 @@ def create_member_login(
 def delete_member(
     member_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     member = (
         db.query(Member)

@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import get_current_user, require_roles
 from ..database import get_db
-from ..models import Announcement, User, Role
+from ..models import Announcement, User, Role, ADMIN_ROLES
 
 router = APIRouter(prefix="/announcements", tags=["announcements"])
 
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/announcements", tags=["announcements"])
 def create_announcement(
     payload: schemas.AnnouncementCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     announcement = Announcement(organization_id=user.organization_id, posted_by_id=user.id, **payload.model_dump())
     db.add(announcement)
@@ -36,7 +36,7 @@ def list_announcements(db: Session = Depends(get_db), user: User = Depends(get_c
 def delete_announcement(
     announcement_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     announcement = (
         db.query(Announcement)

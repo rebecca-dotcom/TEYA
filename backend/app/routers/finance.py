@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import get_current_user, require_roles
 from ..database import get_db
-from ..models import Transaction, TransactionType, User, Role
+from ..models import Transaction, TransactionType, User, Role, ADMIN_ROLES
 
 router = APIRouter(prefix="/finance", tags=["finance"])
 
@@ -28,7 +28,7 @@ def _summary(db: Session, organization_id: int) -> schemas.FinanceSummary:
 def create_transaction(
     payload: schemas.TransactionCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.treasurer, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     data = payload.model_dump()
     if data.get("occurred_on") is None:
@@ -59,7 +59,7 @@ def finance_summary(db: Session = Depends(get_db), user: User = Depends(get_curr
 def delete_transaction(
     transaction_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.treasurer, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     transaction = (
         db.query(Transaction)

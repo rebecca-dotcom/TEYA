@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import get_current_user, require_roles
 from ..database import get_db
-from ..models import Event, Member, Attendance, User, Role
+from ..models import Event, Member, Attendance, User, Role, ADMIN_ROLES
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/events", tags=["events"])
 def create_event(
     payload: schemas.EventCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     event = Event(organization_id=user.organization_id, **payload.model_dump())
     db.add(event)
@@ -37,7 +37,7 @@ def check_in(
     event_id: int,
     payload: schemas.CheckInRequest,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
+    user: User = Depends(require_roles(*ADMIN_ROLES)),
 ):
     event = (
         db.query(Event)
