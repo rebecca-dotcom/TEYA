@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, type GalleryPhotoOut } from "../api";
-import { useAuth } from "../auth";
+import { useAuth } from "../context/AuthContext";
 
 const IMG_URL = (id: number) => {
   const base = import.meta.env.VITE_API_URL || "http://localhost:8000";
