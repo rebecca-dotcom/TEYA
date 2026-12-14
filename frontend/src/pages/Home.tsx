@@ -1,72 +1,55 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, type EventOut, type DashboardSummary } from "../api";
+import { api, type EventOut, type DashboardSummary, type MeetingOut, type AnnouncementOut } from "../api";
 import teyaLogo from "../assets/teya-logo.webp";
 
 function CalendarIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
-      <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-    </svg>
-  );
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>;
 }
-
 function LocationIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-    </svg>
-  );
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>;
 }
-
 function UsersIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-    </svg>
-  );
+  return <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
 }
-
-function EventIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
-      <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-    </svg>
-  );
+function EventStatIcon() {
+  return <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>;
 }
-
 function GalleryIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
-      <polyline points="21 15 16 10 5 21"/>
-    </svg>
-  );
+  return <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>;
+}
+function CommunityIcon() {
+  return <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>;
+}
+function MegaphoneIcon() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>;
+}
+function VideoIcon() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>;
 }
 
-function YearsIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-    </svg>
-  );
+function timeAgo(iso: string) {
+  const diff = Date.now() - new Date(iso).getTime();
+  const days = Math.floor(diff / 86400000);
+  if (days === 0) return "Today";
+  if (days === 1) return "Yesterday";
+  if (days < 7) return `${days} days ago`;
+  if (days < 30) return `${Math.floor(days / 7)} week${Math.floor(days / 7) > 1 ? "s" : ""} ago`;
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
 }
-
 function formatTime(iso: string) {
   return new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
 export default function Home() {
-  const [view, setView] = useState<"hero" | "about" | "events">("hero");
+  const [view, setView] = useState<"hero" | "about" | "events" | "community">("hero");
   const [events, setEvents] = useState<EventOut[]>([]);
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
+  const [meetings, setMeetings] = useState<MeetingOut[]>([]);
 
   useEffect(() => {
     api.get<EventOut[]>("/events").then(r => {
@@ -76,13 +59,27 @@ export default function Home() {
         .slice(0, 3);
       setEvents(upcoming);
     }).catch(() => {});
+
     api.get<DashboardSummary>("/dashboard/summary").then(r => setSummary(r.data)).catch(() => {});
+
+    api.get<MeetingOut[]>("/meetings").then(r => {
+      const recent = r.data
+        .sort((a, b) => new Date(b.starts_at).getTime() - new Date(a.starts_at).getTime())
+        .slice(0, 3);
+      setMeetings(recent);
+    }).catch(() => {});
   }, []);
+
+  function toggle(section: "about" | "events" | "community") {
+    setView(v => v === section ? "hero" : section);
+  }
+
+  const recentAnnouncements: AnnouncementOut[] = summary?.recent_announcements ?? [];
 
   return (
     <div className="home-page">
 
-      {/* ── Hero (always visible) ── */}
+      {/* ── Hero ── */}
       <section className="home-hero">
         <div className="home-hero-rays" />
         <div className="home-hero-content">
@@ -90,17 +87,14 @@ export default function Home() {
           <h1 className="home-hero-title">Twic East Youth Association<br/>in Europe</h1>
           <p className="home-hero-tagline">One Family, One Purpose</p>
           <div className="home-hero-actions">
-            <button
-              className={`home-btn-primary${view === "about" ? " active" : ""}`}
-              onClick={() => setView(v => v === "about" ? "hero" : "about")}
-            >
+            <button className={`home-btn-primary${view === "about" ? " active" : ""}`} onClick={() => toggle("about")}>
               {view === "about" ? "✕ Close" : "About TEYA"}
             </button>
-            <button
-              className={`home-btn-secondary${view === "events" ? " active" : ""}`}
-              onClick={() => setView(v => v === "events" ? "hero" : "events")}
-            >
+            <button className={`home-btn-secondary${view === "events" ? " active" : ""}`} onClick={() => toggle("events")}>
               {view === "events" ? "✕ Close" : "Upcoming Events"}
+            </button>
+            <button className={`home-btn-secondary${view === "community" ? " active" : ""}`} onClick={() => toggle("community")}>
+              {view === "community" ? "✕ Close" : "Our Community"}
             </button>
           </div>
         </div>
@@ -111,7 +105,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Stats strip (always visible) ── */}
+      {/* ── Stats strip ── */}
       <section className="home-stats">
         <div className="home-stat">
           <UsersIcon />
@@ -121,7 +115,7 @@ export default function Home() {
           </div>
         </div>
         <div className="home-stat">
-          <EventIcon />
+          <EventStatIcon />
           <div>
             <div className="home-stat-value">{summary?.upcoming_events ?? "—"}</div>
             <div className="home-stat-label">Upcoming Events</div>
@@ -134,11 +128,11 @@ export default function Home() {
             <div className="home-stat-label">Photos &amp; Memories</div>
           </div>
         </div>
-        <div className="home-stat">
-          <YearsIcon />
+        <div className="home-stat" style={{ cursor: "pointer" }} onClick={() => toggle("community")}>
+          <CommunityIcon />
           <div>
-            <div className="home-stat-value">Est. 2015</div>
-            <div className="home-stat-label">Serving Our Community</div>
+            <div className="home-stat-value">Community</div>
+            <div className="home-stat-label">Recent Activities</div>
           </div>
         </div>
       </section>
@@ -175,7 +169,6 @@ export default function Home() {
           <div className="home-events-inner">
             <div className="home-section-tag" style={{ textAlign: "center" }}>What's Coming</div>
             <h2 style={{ textAlign: "center", marginBottom: "2rem" }}>Upcoming Events</h2>
-
             {events.length === 0 ? (
               <p style={{ textAlign: "center", color: "var(--muted)" }}>No upcoming events scheduled yet.</p>
             ) : (
@@ -192,20 +185,77 @@ export default function Home() {
                       <div className="home-event-icon"><CalendarIcon /></div>
                       <h3 className="home-event-title">{ev.title}</h3>
                       <p className="home-event-time">{formatDate(ev.starts_at)} · {formatTime(ev.starts_at)}</p>
-                      {ev.location && (
-                        <p className="home-event-location"><LocationIcon /> {ev.location}</p>
-                      )}
-                      {ev.description && (
-                        <p className="home-event-desc">{ev.description}</p>
-                      )}
+                      {ev.location && <p className="home-event-location"><LocationIcon /> {ev.location}</p>}
+                      {ev.description && <p className="home-event-desc">{ev.description}</p>}
                     </div>
                   </div>
                 ))}
               </div>
             )}
-
             <div style={{ textAlign: "center", marginTop: "2rem" }}>
               <Link to="/events" className="home-btn-secondary">View All Events</Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Our Community (toggle) ── */}
+      {view === "community" && (
+        <section className="home-community">
+          <div className="home-community-inner">
+            <div className="home-section-tag" style={{ textAlign: "center" }}>Our Community</div>
+            <h2 style={{ textAlign: "center", marginBottom: "2rem" }}>Recent Activities</h2>
+
+            <div className="home-community-grid">
+
+              {/* Announcements */}
+              <div className="home-community-col">
+                <div className="home-community-col-title">
+                  <MegaphoneIcon /> Announcements
+                </div>
+                {recentAnnouncements.length === 0 ? (
+                  <p className="home-community-empty">No announcements yet.</p>
+                ) : (
+                  recentAnnouncements.map(a => (
+                    <div key={a.id} className="home-activity-item">
+                      <div className="home-activity-dot announcement" />
+                      <div className="home-activity-body">
+                        <div className="home-activity-title">{a.title}</div>
+                        <div className="home-activity-meta">
+                          {a.posted_by.full_name} · {timeAgo(a.created_at)}
+                        </div>
+                        <div className="home-activity-preview">{a.body}</div>
+                      </div>
+                    </div>
+                  ))
+                )}
+                <Link to="/announcements" className="home-community-link">View all announcements →</Link>
+              </div>
+
+              {/* Meetings */}
+              <div className="home-community-col">
+                <div className="home-community-col-title">
+                  <VideoIcon /> Meetings
+                </div>
+                {meetings.length === 0 ? (
+                  <p className="home-community-empty">No meetings recorded yet.</p>
+                ) : (
+                  meetings.map(m => (
+                    <div key={m.id} className="home-activity-item">
+                      <div className="home-activity-dot meeting" />
+                      <div className="home-activity-body">
+                        <div className="home-activity-title">{m.title}</div>
+                        <div className="home-activity-meta">
+                          {formatDate(m.starts_at)} {m.location ? `· ${m.location}` : ""}
+                        </div>
+                        {m.description && <div className="home-activity-preview">{m.description}</div>}
+                      </div>
+                    </div>
+                  ))
+                )}
+                <Link to="/meetings" className="home-community-link">View all meetings →</Link>
+              </div>
+
             </div>
           </div>
         </section>
