@@ -87,6 +87,26 @@ export interface DocumentOut {
   filename: string;
   uploaded_at: string;
   uploaded_by: UserOut;
+  committee?: string | null;
+}
+
+export interface GalleryPhotoOut {
+  id: number;
+  caption?: string | null;
+  filename: string;
+  uploaded_at: string;
+  uploaded_by: UserOut;
+}
+
+export interface MeetingOut {
+  id: number;
+  title: string;
+  description?: string | null;
+  starts_at: string;
+  location?: string | null;
+  meeting_link?: string | null;
+  created_by: UserOut;
+  created_at: string;
 }
 
 export type TransactionType = "income" | "expense";

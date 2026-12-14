@@ -15,6 +15,8 @@ import Elections from "./pages/Elections";
 import Announcements from "./pages/Announcements";
 import Team from "./pages/Team";
 import Pending from "./pages/Pending";
+import Gallery from "./pages/Gallery";
+import Meetings from "./pages/Meetings";
 import "./index.css";
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
@@ -110,6 +112,22 @@ function AppRoutes() {
               element={
                 <PrivateRoute>
                   <Announcements />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/gallery"
+              element={
+                <PrivateRoute>
+                  <Gallery />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/meetings"
+              element={
+                <PrivateRoute>
+                  <Meetings />
                 </PrivateRoute>
               }
             />

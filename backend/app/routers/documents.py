@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from .. import schemas
 from ..auth import get_current_user, require_roles
 from ..database import get_db
-from ..models import Document, DocumentCategory, User, Role
+from ..models import Document, DocumentCategory, User, Role, Member
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -21,9 +21,10 @@ async def upload_document(
     title: str = Form(...),
     category: DocumentCategory = Form(DocumentCategory.other),
     description: str | None = Form(None),
+    committee: str | None = Form(None),
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(get_current_user),
 ):
     org_dir = UPLOAD_DIR / str(user.organization_id)
     org_dir.mkdir(exist_ok=True)
@@ -38,6 +39,7 @@ async def upload_document(
         title=title,
         category=category,
         description=description,
+        committee=committee or None,
         filename=file.filename,
         stored_path=str(dest),
         uploaded_by_id=user.id,
@@ -50,12 +52,20 @@ async def upload_document(
 
 @router.get("", response_model=list[schemas.DocumentOut])
 def list_documents(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return (
+    all_docs = (
         db.query(Document)
         .filter(Document.organization_id == user.organization_id)
         .order_by(Document.uploaded_at.desc())
         .all()
     )
+
+    if user.role in (Role.president, Role.secretary, Role.treasurer):
+        return all_docs
+
+    member = db.query(Member).filter(Member.user_id == user.id).first()
+    member_committee = member.committee if member else None
+
+    return [d for d in all_docs if d.committee is None or d.committee == member_committee]
 
 
 @router.get("/{document_id}/download")

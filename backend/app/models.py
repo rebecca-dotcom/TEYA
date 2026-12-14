@@ -133,7 +133,38 @@ class Document(Base):
     uploaded_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     uploaded_at = Column(DateTime, default=datetime.utcnow)
 
+    committee = Column(String, nullable=True)
     uploaded_by = relationship("User")
+
+
+class GalleryPhoto(Base):
+    __tablename__ = "gallery_photos"
+
+    id = Column(Integer, primary_key=True)
+    organization_id = Column(Integer, ForeignKey("organizations.id"), nullable=False)
+    caption = Column(String, nullable=True)
+    filename = Column(String, nullable=False)
+    stored_path = Column(String, nullable=False)
+    uploaded_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    uploaded_at = Column(DateTime, default=datetime.utcnow)
+
+    uploaded_by = relationship("User")
+
+
+class Meeting(Base):
+    __tablename__ = "meetings"
+
+    id = Column(Integer, primary_key=True)
+    organization_id = Column(Integer, ForeignKey("organizations.id"), nullable=False)
+    title = Column(String, nullable=False)
+    description = Column(String, nullable=True)
+    starts_at = Column(DateTime, nullable=False)
+    location = Column(String, nullable=True)
+    meeting_link = Column(String, nullable=True)
+    created_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    created_by = relationship("User")
 
 
 class TransactionType(str, enum.Enum):

@@ -16,17 +16,18 @@ from .routers import (
     elections,
     announcements,
     dashboard,
+    gallery,
+    meetings,
 )
 
 models.Base.metadata.create_all(bind=engine)
 
 
 def _add_missing_columns():
-    """Lightweight stopgap for adding new nullable columns to existing tables
-    without a full migration tool. Only ever ADDs columns, never drops/alters
-    existing ones, so it's safe to run on every startup."""
     inspector = inspect(engine)
-    if "users" in inspector.get_table_names():
+    tables = inspector.get_table_names()
+
+    if "users" in tables:
         existing = {c["name"] for c in inspector.get_columns("users")}
         if "title" not in existing:
             with engine.begin() as conn:
@@ -35,6 +36,12 @@ def _add_missing_columns():
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE users ADD COLUMN is_approved BOOLEAN NOT NULL DEFAULT TRUE"))
                 conn.execute(text("UPDATE users SET is_approved = TRUE"))
+
+    if "documents" in tables:
+        existing = {c["name"] for c in inspector.get_columns("documents")}
+        if "committee" not in existing:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE documents ADD COLUMN committee VARCHAR"))
 
 
 _add_missing_columns()
@@ -61,6 +68,8 @@ app.include_router(finance.router)
 app.include_router(elections.router)
 app.include_router(announcements.router)
 app.include_router(dashboard.router)
+app.include_router(gallery.router)
+app.include_router(meetings.router)
 
 
 @app.get("/health")

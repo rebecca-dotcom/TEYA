@@ -1,8 +1,13 @@
+import smtplib
+import threading
+from email.mime.text import MIMEText
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from .. import schemas
 from ..auth import hash_password, verify_password, create_access_token, get_current_user
+from ..config import settings
 from ..database import get_db
 from ..models import User, Organization, Role
 
@@ -17,6 +22,29 @@ def get_or_create_default_org(db: Session) -> Organization:
         db.commit()
         db.refresh(org)
     return org
+
+
+def _send_registration_email(full_name: str, username: str):
+    if not all([settings.smtp_host, settings.smtp_user, settings.smtp_password, settings.notification_email]):
+        return
+    try:
+        body = (
+            f"New member registration on TEYA Connect:\n\n"
+            f"Name: {full_name}\n"
+            f"Username: {username}\n\n"
+            f"Go to the Team page to approve or reject this account."
+        )
+        msg = MIMEText(body)
+        msg["Subject"] = f"New Member Registration: {full_name}"
+        msg["From"] = settings.smtp_user
+        msg["To"] = settings.notification_email
+
+        with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as server:
+            server.starttls()
+            server.login(settings.smtp_user, settings.smtp_password)
+            server.send_message(msg)
+    except Exception:
+        pass  # never block registration due to email failure
 
 
 @router.post("/register", response_model=schemas.Token)
@@ -37,6 +65,12 @@ def register(payload: schemas.UserCreate, db: Session = Depends(get_db)):
     db.add(user)
     db.commit()
     db.refresh(user)
+
+    threading.Thread(
+        target=_send_registration_email,
+        args=(payload.full_name, payload.username),
+        daemon=True,
+    ).start()
 
     token = create_access_token({"sub": str(user.id)})
     return schemas.Token(access_token=token, user=schemas.UserOut.model_validate(user))

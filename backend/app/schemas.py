@@ -129,6 +129,40 @@ class DocumentOut(BaseModel):
     filename: str
     uploaded_at: datetime
     uploaded_by: UserOut
+    committee: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
+class GalleryPhotoOut(BaseModel):
+    id: int
+    caption: Optional[str] = None
+    filename: str
+    uploaded_at: datetime
+    uploaded_by: UserOut
+
+    class Config:
+        from_attributes = True
+
+
+class MeetingCreate(BaseModel):
+    title: str
+    description: Optional[str] = None
+    starts_at: datetime
+    location: Optional[str] = None
+    meeting_link: Optional[str] = None
+
+
+class MeetingOut(BaseModel):
+    id: int
+    title: str
+    description: Optional[str] = None
+    starts_at: datetime
+    location: Optional[str] = None
+    meeting_link: Optional[str] = None
+    created_by: UserOut
+    created_at: datetime
 
     class Config:
         from_attributes = True

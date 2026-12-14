@@ -11,6 +11,7 @@ export default function Documents() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState<DocumentCategory>("other");
   const [description, setDescription] = useState("");
+  const [committee, setCommittee] = useState("");
   const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -37,6 +38,7 @@ export default function Documents() {
     formData.append("title", title);
     formData.append("category", category);
     if (description) formData.append("description", description);
+    if (committee) formData.append("committee", committee);
     formData.append("file", file);
 
     try {
@@ -44,6 +46,7 @@ export default function Documents() {
       setTitle("");
       setDescription("");
       setCategory("other");
+      setCommittee("");
       if (fileRef.current) fileRef.current.value = "";
       setShowForm(false);
       await load();
@@ -91,6 +94,8 @@ export default function Documents() {
           </select>
           <label>Description</label>
           <input value={description} onChange={(e) => setDescription(e.target.value)} />
+          <label>Restrict to committee (leave blank for all)</label>
+          <input value={committee} onChange={(e) => setCommittee(e.target.value)} placeholder="e.g. Finance" />
           <label>File</label>
           <input type="file" ref={fileRef} required />
           <button type="submit">Upload</button>
@@ -110,7 +115,7 @@ export default function Documents() {
         <tbody>
           {documents.map((d) => (
             <tr key={d.id}>
-              <td>{d.title}</td>
+              <td>{d.title}{d.committee && <span style={{ marginLeft: "0.4rem", fontSize: "0.75rem", background: "#e0f0ff", padding: "1px 5px", borderRadius: "4px" }}>🔒 {d.committee}</span>}</td>
               <td>{d.category}</td>
               <td>{d.uploaded_by.full_name}</td>
               <td>{new Date(d.uploaded_at).toLocaleDateString()}</td>
