@@ -12,7 +12,18 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-export type Role = "president" | "secretary" | "treasurer" | "member";
+export type Role =
+  | "developer"
+  | "secretary"
+  | "treasurer"
+  | "chairlady"
+  | "deputy_chairlady"
+  | "chairman"
+  | "deputy_chairman"
+  | "sports_culture"
+  | "information"
+  | "member"
+  | "president"; // legacy DB compat
 
 export interface UserOut {
   id: number;
