@@ -43,6 +43,12 @@ def _add_missing_columns():
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE documents ADD COLUMN committee VARCHAR"))
 
+    if "users" in tables:
+        existing = {c["name"] for c in inspector.get_columns("users")}
+        if "email" not in existing:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE users ADD COLUMN email VARCHAR"))
+
 
 _add_missing_columns()
 

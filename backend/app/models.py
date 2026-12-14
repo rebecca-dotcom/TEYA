@@ -40,6 +40,7 @@ class User(Base):
     full_name = Column(String, nullable=False)
     role = Column(Enum(Role), nullable=False, default=Role.member)
     title = Column(String, nullable=True)
+    email = Column(String, nullable=True)
     is_approved = Column(Boolean, default=False, nullable=False)
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)

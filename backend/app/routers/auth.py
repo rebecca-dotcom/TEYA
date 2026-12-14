@@ -24,7 +24,14 @@ def get_or_create_default_org(db: Session) -> Organization:
     return org
 
 
-def _send_registration_email(full_name: str, username: str):
+def _smtp_send(msg: MIMEText):
+    with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as server:
+        server.starttls()
+        server.login(settings.smtp_user, settings.smtp_password)
+        server.send_message(msg)
+
+
+def _send_admin_notification(full_name: str, username: str):
     if not all([settings.smtp_host, settings.smtp_user, settings.smtp_password, settings.notification_email]):
         return
     try:
@@ -38,13 +45,32 @@ def _send_registration_email(full_name: str, username: str):
         msg["Subject"] = f"New Member Registration: {full_name}"
         msg["From"] = settings.smtp_user
         msg["To"] = settings.notification_email
-
-        with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as server:
-            server.starttls()
-            server.login(settings.smtp_user, settings.smtp_password)
-            server.send_message(msg)
+        _smtp_send(msg)
     except Exception:
-        pass  # never block registration due to email failure
+        pass
+
+
+def _send_welcome_email(full_name: str, registrant_email: str):
+    if not all([settings.smtp_host, settings.smtp_user, settings.smtp_password]):
+        return
+    if not registrant_email:
+        return
+    try:
+        body = (
+            f"Hi {full_name},\n\n"
+            f"Thank you for registering with TEYA Connect!\n\n"
+            f"Your account has been created and is now pending approval by the president. "
+            f"You'll be able to access the full app once your account is approved.\n\n"
+            f"In the meantime, you can log in to check your status.\n\n"
+            f"Welcome to TEYA!"
+        )
+        msg = MIMEText(body)
+        msg["Subject"] = "Welcome to TEYA Connect — account pending approval"
+        msg["From"] = settings.smtp_user
+        msg["To"] = registrant_email
+        _smtp_send(msg)
+    except Exception:
+        pass
 
 
 @router.post("/register", response_model=schemas.Token)
@@ -59,6 +85,7 @@ def register(payload: schemas.UserCreate, db: Session = Depends(get_db)):
         username=payload.username,
         hashed_password=hash_password(payload.password),
         full_name=payload.full_name,
+        email=payload.email or None,
         role=Role.member,
         is_approved=False,
     )
@@ -67,8 +94,13 @@ def register(payload: schemas.UserCreate, db: Session = Depends(get_db)):
     db.refresh(user)
 
     threading.Thread(
-        target=_send_registration_email,
+        target=_send_admin_notification,
         args=(payload.full_name, payload.username),
+        daemon=True,
+    ).start()
+    threading.Thread(
+        target=_send_welcome_email,
+        args=(payload.full_name, payload.email or ""),
         daemon=True,
     ).start()
 

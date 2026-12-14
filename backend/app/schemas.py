@@ -10,6 +10,7 @@ class UserCreate(BaseModel):
     username: str
     password: str
     full_name: str
+    email: Optional[str] = None
 
 
 class UserRoleUpdate(BaseModel):
@@ -26,6 +27,7 @@ class UserOut(BaseModel):
     full_name: str
     role: Role
     title: Optional[str] = None
+    email: Optional[str] = None
     is_approved: bool = True
 
     class Config:

@@ -8,13 +8,14 @@ export default function Register() {
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
   const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     try {
-      await register(username, password, fullName);
+      await register(username, password, fullName, email || undefined);
       navigate("/home");
     } catch {
       setError("Could not create account. That username may already be taken.");
@@ -36,6 +37,13 @@ export default function Register() {
           autoCapitalize="none"
           autoCorrect="off"
           required
+        />
+        <label>Email address (optional — for notifications)</label>
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@example.com"
         />
         <label>Password</label>
         <input

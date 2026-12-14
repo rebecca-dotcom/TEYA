@@ -20,6 +20,7 @@ export interface UserOut {
   full_name: string;
   role: Role;
   title?: string | null;
+  email?: string | null;
   is_approved: boolean;
 }
 
