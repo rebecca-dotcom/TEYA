@@ -10,7 +10,7 @@ export default function Committees() {
   const [description, setDescription] = useState("");
   const [error, setError] = useState("");
 
-  const canManage = user?.role === "president" || user?.role === "secretary";
+  const canManage = user?.role !== "member";
 
   async function load() {
     const { data } = await api.get<CommitteeOut[]>("/committees");
