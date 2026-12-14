@@ -22,18 +22,13 @@ def _smtp_send(msg: MIMEText):
         server.send_message(msg)
 
 
-def _notify_all_members(title: str, content: str, posted_by: str, org_id: int, db: Session):
+def _notify_all_members(title: str, content: str, posted_by: str, recipients: list[tuple[str, str]]):
     if not all([settings.smtp_host, settings.smtp_user, settings.smtp_password]):
         return
-    users = (
-        db.query(User)
-        .filter(User.organization_id == org_id, User.email.isnot(None), User.email != "")
-        .all()
-    )
-    for u in users:
+    for full_name, email in recipients:
         try:
             body = (
-                f"Hi {u.full_name},\n\n"
+                f"Hi {full_name},\n\n"
                 f"A new announcement has been posted on TEYA Connect by {posted_by}.\n\n"
                 f"📢  {title}\n\n"
                 f"{content}\n\n"
@@ -44,7 +39,7 @@ def _notify_all_members(title: str, content: str, posted_by: str, org_id: int, d
             msg = MIMEText(body)
             msg["Subject"] = f"[TEYA] {title}"
             msg["From"] = settings.smtp_user
-            msg["To"] = u.email
+            msg["To"] = email
             _smtp_send(msg)
         except Exception:
             pass
@@ -61,9 +56,18 @@ def create_announcement(
     db.commit()
     db.refresh(announcement)
 
+    # Query emails while session is still open, then hand off to background thread
+    recipients = [
+        (u.full_name, u.email)
+        for u in db.query(User).filter(
+            User.organization_id == user.organization_id,
+            User.email.isnot(None),
+            User.email != "",
+        ).all()
+    ]
     threading.Thread(
         target=_notify_all_members,
-        args=(announcement.title, announcement.body, user.full_name, user.organization_id, db),
+        args=(announcement.title, announcement.body, user.full_name, recipients),
         daemon=True,
     ).start()
 
