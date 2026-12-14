@@ -55,7 +55,11 @@ _add_missing_columns()
 
 app = FastAPI(title="TEYA Connect API")
 
-allowed_origins = {"http://localhost:5173", settings.frontend_url}
+allowed_origins = {
+    "http://localhost:5173",
+    "https://teya-1.onrender.com",
+    settings.frontend_url,
+}
 
 app.add_middleware(
     CORSMiddleware,
