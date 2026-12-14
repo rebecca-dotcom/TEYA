@@ -4,7 +4,7 @@ import { api, type UserOut, type TokenResponse } from "../api";
 interface AuthContextValue {
   user: UserOut | null;
   login: (username: string, password: string) => Promise<void>;
-  register: (username: string, password: string, fullName: string, email?: string) => Promise<void>;
+  register: (username: string, password: string, fullName: string, email: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -27,12 +27,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     persist(data);
   }
 
-  async function register(username: string, password: string, fullName: string, email?: string) {
+  async function register(username: string, password: string, fullName: string, email: string) {
     const { data } = await api.post<TokenResponse>("/auth/register", {
       username,
       password,
       full_name: fullName,
-      email: email || undefined,
+      email,
     });
     persist(data);
   }

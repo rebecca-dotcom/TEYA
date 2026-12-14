@@ -87,7 +87,7 @@ def register(payload: schemas.UserCreate, db: Session = Depends(get_db)):
         full_name=payload.full_name,
         email=payload.email or None,
         role=Role.member,
-        is_approved=False,
+        is_approved=True,
     )
     db.add(user)
     db.commit()

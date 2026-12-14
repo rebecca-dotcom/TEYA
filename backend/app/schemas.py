@@ -10,7 +10,7 @@ class UserCreate(BaseModel):
     username: str
     password: str
     full_name: str
-    email: Optional[str] = None
+    email: str
 
 
 class UserRoleUpdate(BaseModel):

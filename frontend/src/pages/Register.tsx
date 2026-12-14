@@ -15,7 +15,7 @@ export default function Register() {
     e.preventDefault();
     setError("");
     try {
-      await register(username, password, fullName, email || undefined);
+      await register(username, password, fullName, email);
       navigate("/home");
     } catch {
       setError("Could not create account. That username may already be taken.");
@@ -38,12 +38,13 @@ export default function Register() {
           autoCorrect="off"
           required
         />
-        <label>Email address (optional — for notifications)</label>
+        <label>Email address</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
+          required
         />
         <label>Password</label>
         <input
