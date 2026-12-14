@@ -170,6 +170,15 @@ class MeetingOut(BaseModel):
         from_attributes = True
 
 
+class SubscriptionOut(BaseModel):
+    status: str
+    current_period_end: Optional[datetime] = None
+    stripe_subscription_id: Optional[str] = None
+
+    class Config:
+        from_attributes = True
+
+
 class TransactionCreate(BaseModel):
     type: TransactionType
     category: str

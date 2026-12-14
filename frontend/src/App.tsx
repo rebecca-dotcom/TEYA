@@ -17,6 +17,7 @@ import Team from "./pages/Team";
 import Pending from "./pages/Pending";
 import Gallery from "./pages/Gallery";
 import Meetings from "./pages/Meetings";
+import Subscription from "./pages/Subscription";
 import "./index.css";
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
@@ -128,6 +129,14 @@ function AppRoutes() {
               element={
                 <PrivateRoute>
                   <Meetings />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/subscription"
+              element={
+                <PrivateRoute>
+                  <Subscription />
                 </PrivateRoute>
               }
             />

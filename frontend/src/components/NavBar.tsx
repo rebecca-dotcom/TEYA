@@ -19,6 +19,7 @@ export default function NavBar() {
         <NavLink to="/announcements">Announcements</NavLink>
         <NavLink to="/gallery">Gallery</NavLink>
         <NavLink to="/meetings">Meetings</NavLink>
+        <NavLink to="/subscription">Subscription</NavLink>
         {user.role === "president" && <NavLink to="/team">Team</NavLink>}
       </div>
       <div className="sidebar-footer">
