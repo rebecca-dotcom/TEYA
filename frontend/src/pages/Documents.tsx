@@ -15,7 +15,7 @@ export default function Documents() {
   const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const canManage = user?.role === "president" || user?.role === "secretary";
+  const canManage = user?.role !== "member";
 
   async function load() {
     const { data } = await api.get<DocumentOut[]>("/documents");

@@ -12,7 +12,7 @@ export default function Events() {
   const [location, setLocation] = useState("");
   const [error, setError] = useState("");
 
-  const canManage = user?.role === "president" || user?.role === "secretary";
+  const canManage = user?.role !== "member";
 
   async function loadEvents() {
     const { data } = await api.get<EventOut[]>("/events");

@@ -9,7 +9,7 @@ export default function Meetings() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: "", description: "", starts_at: "", location: "", meeting_link: "" });
 
-  const canManage = user?.role === "president" || user?.role === "secretary";
+  const canManage = user?.role !== "member";
 
   async function load() {
     const { data } = await api.get<MeetingOut[]>("/meetings");

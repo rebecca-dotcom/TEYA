@@ -20,7 +20,7 @@ export default function Elections() {
   const [selectedCandidate, setSelectedCandidate] = useState<Record<number, number>>({});
   const [voteMessage, setVoteMessage] = useState<Record<number, string>>({});
 
-  const canManage = user?.role === "president" || user?.role === "secretary";
+  const canManage = user?.role !== "member";
 
   async function load() {
     const { data } = await api.get<ElectionOut[]>("/elections");
