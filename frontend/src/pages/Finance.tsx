@@ -14,7 +14,7 @@ export default function Finance() {
   const [occurredOn, setOccurredOn] = useState("");
   const [error, setError] = useState("");
 
-  const canManage = user?.role !== "member";
+  const canManage = user?.role === "developer" || user?.role === "treasurer";
 
   async function load() {
     const [txRes, summaryRes] = await Promise.all([
