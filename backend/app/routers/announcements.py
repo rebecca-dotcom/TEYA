@@ -63,7 +63,7 @@ def create_announcement(
 
     threading.Thread(
         target=_notify_all_members,
-        args=(announcement.title, announcement.content, user.full_name, user.organization_id, db),
+        args=(announcement.title, announcement.body, user.full_name, user.organization_id, db),
         daemon=True,
     ).start()
 
