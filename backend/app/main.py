@@ -63,6 +63,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.options("/{rest_of_path:path}")
+async def preflight_handler(rest_of_path: str):
+    from fastapi.responses import Response
+    return Response(
+        headers={
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+            "Access-Control-Allow-Headers": "*",
+        }
+    )
+
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(members.router)
