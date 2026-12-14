@@ -26,7 +26,7 @@ def _get_election(db: Session, election_id: int, organization_id: int) -> Electi
 def create_election(
     payload: schemas.ElectionCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     data = payload.model_dump()
     candidates_data = data.pop("candidates")
@@ -53,7 +53,7 @@ def list_elections(db: Session = Depends(get_db), user: User = Depends(get_curre
 def open_election(
     election_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     election = _get_election(db, election_id, user.organization_id)
     election.status = ElectionStatus.open
@@ -66,7 +66,7 @@ def open_election(
 def close_election(
     election_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     election = _get_election(db, election_id, user.organization_id)
     election.status = ElectionStatus.closed
@@ -105,7 +105,7 @@ def cast_vote(
 def election_results(election_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     election = _get_election(db, election_id, user.organization_id)
 
-    if election.status != ElectionStatus.closed and user.role not in (Role.president, Role.secretary):
+    if election.status != ElectionStatus.closed and user.role not in (Role.president, Role.secretary, Role.developer):
         raise HTTPException(status.HTTP_403_FORBIDDEN, detail="Results are visible once the election closes")
 
     votes = db.query(Vote).filter(Vote.election_id == election_id).all()

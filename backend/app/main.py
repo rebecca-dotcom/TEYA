@@ -50,6 +50,13 @@ def _add_missing_columns():
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE users ADD COLUMN email VARCHAR"))
 
+    # Add developer to the role enum if not already present (PostgreSQL only)
+    with engine.begin() as conn:
+        try:
+            conn.execute(text("ALTER TYPE role ADD VALUE IF NOT EXISTS 'developer'"))
+        except Exception:
+            pass
+
 
 _add_missing_columns()
 

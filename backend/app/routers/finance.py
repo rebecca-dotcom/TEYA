@@ -28,7 +28,7 @@ def _summary(db: Session, organization_id: int) -> schemas.FinanceSummary:
 def create_transaction(
     payload: schemas.TransactionCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.treasurer)),
+    user: User = Depends(require_roles(Role.president, Role.treasurer, Role.developer)),
 ):
     data = payload.model_dump()
     if data.get("occurred_on") is None:
@@ -59,7 +59,7 @@ def finance_summary(db: Session = Depends(get_db), user: User = Depends(get_curr
 def delete_transaction(
     transaction_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.treasurer)),
+    user: User = Depends(require_roles(Role.president, Role.treasurer, Role.developer)),
 ):
     transaction = (
         db.query(Transaction)

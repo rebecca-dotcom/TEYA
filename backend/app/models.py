@@ -14,6 +14,7 @@ class Role(str, enum.Enum):
     president = "president"
     secretary = "secretary"
     treasurer = "treasurer"
+    developer = "developer"
     member = "member"
 
 

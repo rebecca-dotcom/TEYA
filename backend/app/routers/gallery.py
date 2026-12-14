@@ -87,7 +87,7 @@ def delete_photo(photo_id: int, db: Session = Depends(get_db), user: User = Depe
     if not photo:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Photo not found")
 
-    if photo.uploaded_by_id != user.id and user.role not in ("president", "secretary"):
+    if photo.uploaded_by_id != user.id and user.role not in ("president", "secretary", "developer"):
         raise HTTPException(status.HTTP_403_FORBIDDEN, detail="Cannot delete someone else's photo")
 
     path = Path(photo.stored_path)

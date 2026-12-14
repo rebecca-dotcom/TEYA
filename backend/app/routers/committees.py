@@ -13,7 +13,7 @@ router = APIRouter(prefix="/committees", tags=["committees"])
 def create_committee(
     payload: schemas.CommitteeCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     committee = Committee(organization_id=user.organization_id, **payload.model_dump())
     db.add(committee)

@@ -13,7 +13,7 @@ router = APIRouter(prefix="/announcements", tags=["announcements"])
 def create_announcement(
     payload: schemas.AnnouncementCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     announcement = Announcement(organization_id=user.organization_id, posted_by_id=user.id, **payload.model_dump())
     db.add(announcement)
@@ -36,7 +36,7 @@ def list_announcements(db: Session = Depends(get_db), user: User = Depends(get_c
 def delete_announcement(
     announcement_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     announcement = (
         db.query(Announcement)

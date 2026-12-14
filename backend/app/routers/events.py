@@ -13,7 +13,7 @@ router = APIRouter(prefix="/events", tags=["events"])
 def create_event(
     payload: schemas.EventCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     event = Event(organization_id=user.organization_id, **payload.model_dump())
     db.add(event)
@@ -37,7 +37,7 @@ def check_in(
     event_id: int,
     payload: schemas.CheckInRequest,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     event = (
         db.query(Event)

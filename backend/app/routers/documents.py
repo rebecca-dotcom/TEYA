@@ -59,7 +59,7 @@ def list_documents(db: Session = Depends(get_db), user: User = Depends(get_curre
         .all()
     )
 
-    if user.role in (Role.president, Role.secretary, Role.treasurer):
+    if user.role in (Role.president, Role.secretary, Role.treasurer, Role.developer):
         return all_docs
 
     member = db.query(Member).filter(Member.user_id == user.id).first()
@@ -89,7 +89,7 @@ def download_document(document_id: int, db: Session = Depends(get_db), user: Use
 def delete_document(
     document_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     document = (
         db.query(Document)

@@ -13,7 +13,7 @@ router = APIRouter(prefix="/meetings", tags=["meetings"])
 def create_meeting(
     payload: schemas.MeetingCreate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     meeting = Meeting(
         organization_id=user.organization_id,
@@ -44,7 +44,7 @@ def list_meetings(db: Session = Depends(get_db), user: User = Depends(get_curren
 def delete_meeting(
     meeting_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president, Role.secretary)),
+    user: User = Depends(require_roles(Role.president, Role.secretary, Role.developer)),
 ):
     meeting = (
         db.query(Meeting)

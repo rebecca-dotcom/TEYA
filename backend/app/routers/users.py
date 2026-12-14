@@ -12,7 +12,7 @@ router = APIRouter(prefix="/users", tags=["users"])
 @router.get("", response_model=list[schemas.UserOut])
 def list_users(
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president)),
+    user: User = Depends(require_roles(Role.president, Role.developer)),
 ):
     return (
         db.query(User)
@@ -27,7 +27,7 @@ def update_role(
     user_id: int,
     payload: schemas.UserRoleUpdate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president)),
+    user: User = Depends(require_roles(Role.president, Role.developer)),
 ):
     if user_id == user.id:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="You cannot change your own role")
@@ -51,7 +51,7 @@ def update_title(
     user_id: int,
     payload: schemas.UserTitleUpdate,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president)),
+    user: User = Depends(require_roles(Role.president, Role.developer)),
 ):
     target = (
         db.query(User)
@@ -71,7 +71,7 @@ def update_title(
 def approve_user(
     user_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president)),
+    user: User = Depends(require_roles(Role.president, Role.developer)),
 ):
     target = (
         db.query(User)
@@ -98,7 +98,7 @@ def approve_user(
 def delete_user(
     user_id: int,
     db: Session = Depends(get_db),
-    user: User = Depends(require_roles(Role.president)),
+    user: User = Depends(require_roles(Role.president, Role.developer)),
 ):
     if user_id == user.id:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="You cannot delete your own account")
