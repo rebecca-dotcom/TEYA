@@ -52,8 +52,8 @@ def _add_missing_columns():
 
     # Add new role enum values if not already present (PostgreSQL only)
     new_roles = [
-        "developer", "deputy_president", "chairlady",
-        "deputy_chairlady", "vice_chairman", "sports_culture", "information",
+        "developer", "chairlady", "deputy_chairlady",
+        "chairman", "deputy_chairman", "sports_culture", "information",
     ]
     for role_val in new_roles:
         with engine.begin() as conn:

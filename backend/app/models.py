@@ -14,24 +14,27 @@ class Role(str, enum.Enum):
     developer = "developer"
     secretary = "secretary"
     treasurer = "treasurer"
-    deputy_president = "deputy_president"
     chairlady = "chairlady"
     deputy_chairlady = "deputy_chairlady"
-    vice_chairman = "vice_chairman"
+    chairman = "chairman"
+    deputy_chairman = "deputy_chairman"
     sports_culture = "sports_culture"
     information = "information"
     member = "member"
-    president = "president"  # kept for DB compat, not used in new code
+    # kept in enum for DB compat only, not used in new code:
+    president = "president"
+    deputy_president = "deputy_president"
+    vice_chairman = "vice_chairman"
 
 
 ADMIN_ROLES = (
     Role.developer,
     Role.secretary,
     Role.treasurer,
-    Role.deputy_president,
     Role.chairlady,
     Role.deputy_chairlady,
-    Role.vice_chairman,
+    Role.chairman,
+    Role.deputy_chairman,
     Role.sports_culture,
     Role.information,
 )
