@@ -282,3 +282,25 @@ class DashboardSummary(BaseModel):
     finance: FinanceSummary
     active_elections: int
     recent_announcements: list[AnnouncementOut]
+
+
+class LeadershipTermCreate(BaseModel):
+    term_year_start: int
+    term_year_end: Optional[int] = None
+    position: str
+    full_name: str
+    notes: Optional[str] = None
+
+
+class LeadershipTermOut(BaseModel):
+    id: int
+    term_year_start: int
+    term_year_end: Optional[int] = None
+    position: str
+    full_name: str
+    notes: Optional[str] = None
+    created_at: datetime
+    created_by: UserOut
+
+    class Config:
+        from_attributes = True

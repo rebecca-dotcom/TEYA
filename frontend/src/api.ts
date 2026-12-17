@@ -184,6 +184,17 @@ export interface UserRoleUpdate {
   role: Role;
 }
 
+export interface LeadershipTermOut {
+  id: number;
+  term_year_start: number;
+  term_year_end: number | null;
+  position: string;
+  full_name: string;
+  notes: string | null;
+  created_at: string;
+  created_by: UserOut;
+}
+
 export interface DashboardSummary {
   member_count: number;
   upcoming_events: number;

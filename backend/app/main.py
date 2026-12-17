@@ -19,6 +19,7 @@ from .routers import (
     gallery,
     meetings,
     subscription,
+    leadership,
 )
 
 models.Base.metadata.create_all(bind=engine)
@@ -100,6 +101,7 @@ app.include_router(dashboard.router)
 app.include_router(gallery.router)
 app.include_router(meetings.router)
 app.include_router(subscription.router)
+app.include_router(leadership.router)
 
 
 @app.get("/health")

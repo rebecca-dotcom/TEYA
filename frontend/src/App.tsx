@@ -20,6 +20,7 @@ import Pending from "./pages/Pending";
 import Gallery from "./pages/Gallery";
 import Meetings from "./pages/Meetings";
 import Subscription from "./pages/Subscription";
+import Leadership from "./pages/Leadership";
 import "./index.css";
 
 function WakeUpBackend() {
@@ -158,6 +159,14 @@ function AppRoutes() {
               element={
                 <PrivateRoute>
                   <Team />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/leadership"
+              element={
+                <PrivateRoute>
+                  <Leadership />
                 </PrivateRoute>
               }
             />

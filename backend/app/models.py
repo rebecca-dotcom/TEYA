@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime, date
 
 from sqlalchemy import (
-    Column, Integer, String, DateTime, Date, ForeignKey, Enum, Boolean, UniqueConstraint
+    Column, Integer, String, Text, DateTime, Date, ForeignKey, Enum, Boolean, UniqueConstraint
 )
 from sqlalchemy.orm import relationship
 
@@ -286,3 +286,19 @@ class Announcement(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     posted_by = relationship("User")
+
+
+class LeadershipTerm(Base):
+    __tablename__ = "leadership_terms"
+
+    id = Column(Integer, primary_key=True)
+    organization_id = Column(Integer, ForeignKey("organizations.id"), nullable=False)
+    term_year_start = Column(Integer, nullable=False)
+    term_year_end = Column(Integer, nullable=True)   # None = current/ongoing
+    position = Column(String, nullable=False)
+    full_name = Column(String, nullable=False)
+    notes = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    created_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+
+    created_by = relationship("User")

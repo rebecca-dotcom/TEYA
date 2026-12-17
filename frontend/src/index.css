@@ -1358,6 +1358,7 @@ button.btn-ghost:hover {
 .module-banner--elections    { background: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%); }
 .module-banner--documents    { background: linear-gradient(135deg, #f59e0b 0%, #92400e 100%); }
 .module-banner--gallery      { background: linear-gradient(135deg, #ec4899 0%, #9d174d 100%); }
+.module-banner--leadership   { background: linear-gradient(135deg, #1d4ed8 0%, #1e1b4b 100%); }
 
 /* Module Stats Row */
 .module-stats-row {
