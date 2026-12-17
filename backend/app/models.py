@@ -189,6 +189,23 @@ class Meeting(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     created_by = relationship("User")
+    minutes = relationship("MeetingMinutes", back_populates="meeting", uselist=False, cascade="all, delete-orphan")
+
+
+class MeetingMinutes(Base):
+    __tablename__ = "meeting_minutes"
+
+    id = Column(Integer, primary_key=True)
+    meeting_id = Column(Integer, ForeignKey("meetings.id"), nullable=False, unique=True)
+    body = Column(Text, nullable=True)
+    filename = Column(String, nullable=True)
+    stored_path = Column(String, nullable=True)
+    recorded_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    recorded_by = relationship("User")
+    meeting = relationship("Meeting", back_populates="minutes")
 
 
 class Subscription(Base):

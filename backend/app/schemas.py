@@ -156,6 +156,19 @@ class MeetingCreate(BaseModel):
     meeting_link: Optional[str] = None
 
 
+class MeetingMinutesOut(BaseModel):
+    id: int
+    meeting_id: int
+    body: Optional[str] = None
+    filename: Optional[str] = None
+    recorded_by: UserOut
+    created_at: datetime
+    updated_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
 class MeetingOut(BaseModel):
     id: int
     title: str
@@ -165,6 +178,7 @@ class MeetingOut(BaseModel):
     meeting_link: Optional[str] = None
     created_by: UserOut
     created_at: datetime
+    minutes: Optional[MeetingMinutesOut] = None
 
     class Config:
         from_attributes = True

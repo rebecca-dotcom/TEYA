@@ -110,6 +110,16 @@ export interface GalleryPhotoOut {
   uploaded_by: UserOut;
 }
 
+export interface MeetingMinutesOut {
+  id: number;
+  meeting_id: number;
+  body: string | null;
+  filename: string | null;
+  recorded_by: UserOut;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface MeetingOut {
   id: number;
   title: string;
@@ -119,6 +129,7 @@ export interface MeetingOut {
   meeting_link?: string | null;
   created_by: UserOut;
   created_at: string;
+  minutes?: MeetingMinutesOut | null;
 }
 
 export type TransactionType = "income" | "expense";
